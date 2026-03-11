@@ -1,11 +1,11 @@
 export const contactsData = {
-    email: 'abusaid7388@gmail.com',
-    phone: '+8801608797655',
-    address: 'Middle Badda, Dhaka, Bangladesh - 1212 ',
-    github: 'https://github.com/said7388',
-    facebook: 'https://www.facebook.com/abusaid.riyaz/',
-    linkedIn: 'https://www.linkedin.com/in/abu-said-bd/',
-    twitter: 'https://twitter.com/said7388',
-    stackOverflow: 'https://stackoverflow.com/users/16840768/abu-said',
-    devUsername: "said7388"
+    email: 'jeevanthaa99@gmail.com',
+    phone: '+94716086015',
+    address: 'Piliyandala, Colombo, Sri Lanka - 10,300s ',
+    github: 'https://github.com/jeevantha-perera-dev',
+    facebook: 'https://www.facebook.com/share/1NnhnCYSHP/',
+    linkedIn: 'https://www.linkedin.com/in/jeevantha-perera-b5322a253',
+    twitter: 'https://x.com/Jeevantha100?t=N7FiAmwP3cEIpspvrydNvg&s=09',
+    stackOverflow: '',
+    devUsername: "https://dev.to/jeevantha_perera"
 }

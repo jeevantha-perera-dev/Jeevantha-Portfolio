@@ -1,7 +1,6 @@
 "use client";
 // @flow strict
 import { isValidEmail } from "@/utils/check-email";
-import axios from "axios";
 import { useState } from "react";
 import { TbMailForward } from "react-icons/tb";
 import { toast } from "react-toastify";
@@ -9,6 +8,7 @@ import { toast } from "react-toastify";
 function ContactForm() {
   const [error, setError] = useState({ email: false, required: false });
   const [isLoading, setIsLoading] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
   const [userInput, setUserInput] = useState({
     name: "",
     email: "",
@@ -23,6 +23,7 @@ function ContactForm() {
 
   const handleSendMail = async (e) => {
     e.preventDefault();
+    setIsSuccess(false);
 
     if (!userInput.email || !userInput.message || !userInput.name) {
       setError({ ...error, required: true });
@@ -35,19 +36,36 @@ function ContactForm() {
 
     try {
       setIsLoading(true);
-      const res = await axios.post(
-        `${process.env.NEXT_PUBLIC_APP_URL}/api/contact`,
-        userInput
-      );
+      const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+      if (!accessKey) {
+        throw new Error("Missing NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY");
+      }
+
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: "New message from portfolio contact form",
+          from_name: "Portfolio Contact Form",
+          ...userInput,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data?.success) {
+        throw new Error(data?.message || "Failed to send message");
+      }
 
       toast.success("Message sent successfully!");
+      setIsSuccess(true);
       setUserInput({
         name: "",
         email: "",
         message: "",
       });
-    } catch (error) {
-      toast.error(error?.response?.data?.message);
+    } catch (err) {
+      toast.error(err?.message || "Something went wrong. Please try again.");
     } finally {
       setIsLoading(false);
     };
@@ -58,7 +76,7 @@ function ContactForm() {
       <p className="font-medium mb-5 text-[#16f2b3] text-xl uppercase">Contact with me</p>
       <div className="max-w-3xl text-white rounded-lg border border-[#464c6a] p-3 lg:p-5">
         <p className="text-sm text-[#d3d8e8]">{"If you have any questions or concerns, please don't hesitate to contact me. I am open to any work opportunities that align with my skills and interests."}</p>
-        <div className="mt-6 flex flex-col gap-4">
+        <form className="mt-6 flex flex-col gap-4" onSubmit={handleSendMail}>
           <div className="flex flex-col gap-2">
             <label className="text-base">Your Name: </label>
             <input
@@ -80,7 +98,10 @@ function ContactForm() {
               maxLength="100"
               required={true}
               value={userInput.email}
-              onChange={(e) => setUserInput({ ...userInput, email: e.target.value })}
+              onChange={(e) => {
+                setUserInput({ ...userInput, email: e.target.value });
+                if (error.email) setError({ ...error, email: false });
+              }}
               onBlur={() => {
                 checkRequired();
                 setError({ ...error, email: !isValidEmail(userInput.email) });
@@ -106,15 +127,20 @@ function ContactForm() {
             {error.required && <p className="text-sm text-red-400">
               All fiels are required!
             </p>}
+            {isSuccess && (
+              <p className="text-sm text-[#16f2b3]">
+                Thanks! Your message has been sent successfully.
+              </p>
+            )}
             <button
               className="flex items-center gap-1 hover:gap-3 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-5 md:px-12 py-2.5 md:py-3 text-center text-xs md:text-sm font-medium uppercase tracking-wider text-white no-underline transition-all duration-200 ease-out hover:text-white hover:no-underline md:font-semibold"
               role="button"
-              onClick={handleSendMail}
+              type="submit"
               disabled={isLoading}
             >
               {
                 isLoading ?
-                <span>Sending Message...</span>:
+                <span>Sending...</span>:
                 <span className="flex items-center gap-1">
                   Send Message
                   <TbMailForward size={20} />
@@ -122,7 +148,7 @@ function ContactForm() {
               }
             </button>
           </div>
-        </div>
+        </form>
       </div>
     </div>
   );

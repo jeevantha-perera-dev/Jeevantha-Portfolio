@@ -1,0 +1,15 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title">
+  <title>Cypress</title>
+  <rect x="16" y="16" width="96" height="96" rx="24" fill="#020617"/>
+  <circle cx="64" cy="64" r="32" fill="#020617" stroke="#00BFA6" stroke-width="6"/>
+  <circle cx="64" cy="64" r="24" fill="#020617"/>
+  <path
+    d="M55 76c-7 0-12-5.3-12-12.1 0-6.7 5-11.9 11.9-11.9 3.5 0 6.1 1.4 8 3.3l-2.6 2.7c-1.4-1.4-3-2.3-5.3-2.3-4.3 0-7.4 3.4-7.4 8.1 0 4.8 3.2 8.1 7.7 8.1 2.2 0 4.1-.8 5.5-2.2l2.4 2.4C61.7 74.6 58.8 76 55 76z"
+    fill="#E5FFFB"
+  />
+  <path
+    d="M74.3 75.7 69.2 52h4.7l3.1 16.4 5.5-16.4h4.6L79 75.7h-4.7z"
+    fill="#00BFA6"
+  />
+</svg>
+

@@ -82,9 +82,9 @@ import kubernetes from '../app/assets/svg/skills/kubernetes.svg'
 import linux from '../app/assets/svg/skills/linux.svg'
 import sqlalchemy from '../app/assets/svg/skills/sqlalchemy.svg'
 import fastapi from '../app/assets/svg/skills/fastapi.svg'
-
-
-
+import springBoot from '../app/assets/svg/skills/spring-boot.svg'
+import expressLogo from '../app/assets/svg/skills/express.svg'
+import junitLogo from '../app/assets/svg/skills/junit.svg'
 export const skillsImage = (skill) => {
   const skillID = skill.toLowerCase();
   switch (skillID) {
@@ -218,6 +218,16 @@ export const skillsImage = (skill) => {
       return fastify;
     case 'figma':
       return figma;
+    case 'spring boot':
+      return springBoot;
+    case 'node js':
+      return javascript;
+    case 'express':
+      return expressLogo;
+    case 'cypress':
+      return javascript;
+    case 'junit':
+      return junitLogo;
     case 'flutter':
       return flutter;
     case 'haxe':
