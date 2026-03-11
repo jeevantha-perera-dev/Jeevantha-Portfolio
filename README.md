@@ -22,5 +22,5 @@ Engineered a full-stack B2B SaaS platform to combat the $1.1T global inventory d
 * Built a responsive React/Recharts dashboard for real-time supply chain visibility.
 
 ## 📫 Get In Touch
-* **Email:** [Your Email Here]
-* **Portfolio:** [Your Vercel Link Here]
+* **Email:** jeevanthaa99@gmail.com
+* **Portfolio:** https://jeevantha-portfolio.vercel.app/#projects
